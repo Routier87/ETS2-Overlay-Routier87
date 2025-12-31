@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Routier87 - Pause</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, rgba(20, 30, 50, 0.95) 0%, rgba(40, 60, 100, 0.9) 100%);
+            overflow: hidden;
+            color: #fff;
+            width: 1920px;
+            height: 1080px;
+            position: relative;
+        }
+
+        .rest-area {
+            position: absolute;
+            bottom: 50px;
+            right: 100px;
+            width: 400px;
+            height: 200px;
+            background: rgba(255, 149, 0, 0.1);
+            border: 2px dashed rgba(255, 149, 0, 0.5);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #ffcc80;
+            animation: pulseBorder 3s infinite;
+        }
+
+        @keyframes pulseBorder {
+            0%, 100% { border-color: rgba(255, 149, 0, 0.5); }
+            50% { border-color: rgba(255, 149, 0, 0.8); }
+        }
+
+        .pause-title {
+            font-size: 48px;
+            color: #ffcc80;
+            text-align: center;
+            margin-top: 100px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .streamer-name {
+            font-size: 28px;
+            color: #4fc3f7;
+            text-align: center;
+            margin-top: 10px;
+            text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+        }
+
+        .pause-timer {
+            font-size: 36px;
+            color: #fff;
+            text-align: center;
+            margin-top: 20px;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        .pause-widgets {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 50px;
+            margin-top: 50px;
+        }
+
+        .widget {
+            background: rgba(10, 20, 40, 0.85);
+            border: 2px solid rgba(255, 149, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 20px rgba(0, 100, 255, 0.2);
+            height: 180px;
+            animation: widgetFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes widgetFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .widget-title {
+            color: #ff9500;
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255, 149, 0, 0.5);
+        }
+
+        .goal-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .goal-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #ff9500, #ffcc00);
+            width: 0%;
+            animation: progressFill 2s ease-out forwards;
+            border-radius: 10px;
+        }
+
+        @keyframes progressFill {
+            from { width: 0%; }
+            to { width: 65%; }
+        }
+
+        .interaction, .rule {
+            padding: 5px;
+            margin: 3px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+            font-size: 14px;
+        }
+
+        .coffee-cup {
+            position: absolute;
+            top: 200px;
+            left: 200px;
+            font-size: 80px;
+            animation: steam 4s infinite;
+        }
+
+        @keyframes steam {
+            0%, 100% { transform: translateY(0); opacity: 0.8; }
+            50% { transform: translateY(-10px); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="coffee-cup">☕</div>
+    <div class="rest-area">AIRE DE REPOS</div>
+
+    <h1 class="pause-title">⛽ PAUSE ROUTE ⛽</h1>
+    <div class="streamer-name">Routier87</div>
+    <div class="pause-timer" id="pause-timer">Retour dans: <span id="timer">05:00</span></div>
+    
+    <div class="pause-widgets">
+        <div class="widget">
+            <div class="widget-title">Dernières Interactions</div>
+            <div id="recent-interactions">
+                <div class="interaction">🎁 Trucker_Pro23 a follow</div>
+                <div class="interaction">🚚 Convoy de 3 viewers</div>
+                <div class="interaction">🌟 Nouveau sub !</div>
+                <div class="interaction">🎯 Raid de 15 viewers</div>
+            </div>
+        </div>
+        
+        <div class="widget">
+            <div class="widget-title">Objectifs du Stream</div>
+            <div class="goal">50 Followers</div>
+            <div class="goal-bar">
+                <div class="goal-progress"></div>
+            </div>
+            <div class="goal">10 Subs</div>
+            <div class="goal-bar">
+                <div class="goal-progress" style="width: 40%"></div>
+            </div>
+        </div>
+        
+        <div class="widget">
+            <div class="widget-title">Règles du Chat</div>
+            <div id="chat-rules">
+                <div class="rule">✓ Pas de spam</div>
+                <div class="rule">✓ Respect mutuel</div>
+                <div class="rule">✓ Pas de self-promo</div>
+                <div class="rule">✓ Enjoy the ride !</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Timer de pause
+        let timeLeft = 300; // 5 minutes
+        const timerElement = document.getElementById('timer');
+        
+        const countdown = setInterval(() => {
+            timeLeft--;
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                timerElement.textContent = "00:00";
+                timerElement.style.color = "#ff3333";
+            }
+        }, 1000);
+
+        // Simuler de nouvelles interactions
+        const interactions = [
+            "🎁 Nouveau follower!",
+            "🌟 Sub tier 1!",
+            "🚚 Raid incoming!",
+            "🎯 Bit donation!",
+            "👍 Host reçu!"
+        ];
+        
+        setInterval(() => {
+            const randomInteraction = interactions[Math.floor(Math.random() * interactions.length)];
+            const interactionList = document.getElementById('recent-interactions');
+            
+            const newInteraction = document.createElement('div');
+            newInteraction.className = 'interaction';
+            newInteraction.textContent = randomInteraction;
+            newInteraction.style.animation = 'slideIn 0.5s ease-out';
+            
+            interactionList.insertBefore(newInteraction, interactionList.firstChild);
+            
+            if (interactionList.children.length > 4) {
+                interactionList.removeChild(interactionList.lastChild);
+            }
+        }, 8000);
+    </script>
+</body>
+</html>
