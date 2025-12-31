@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Routier87 - Fin de Trajet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, rgba(10, 25, 50, 0.95) 0%, rgba(30, 55, 100, 0.9) 100%);
+            overflow: hidden;
+            color: #fff;
+            width: 1920px;
+            height: 1080px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            background: #ff9500;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(1080px) rotate(360deg); }
+        }
+
+        .end-title {
+            font-size: 56px;
+            color: #4caf50;
+            text-align: center;
+            margin-bottom: 10px;
+            animation: endTitleAppear 1s ease-out;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(76, 175, 80, 0.5);
+        }
+
+        @keyframes endTitleAppear {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .streamer-name {
+            font-size: 32px;
+            color: #4fc3f7;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 0 15px rgba(79, 195, 247, 0.5);
+        }
+
+        .destination-complete {
+            font-size: 24px;
+            color: #ffcc80;
+            text-align: center;
+            margin-bottom: 50px;
+            animation: slideIn 1s ease-out 0.5s both;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            width: 300px;
+            border: 2px solid rgba(255, 149, 0, 0.3);
+            backdrop-filter: blur(5px);
+            animation: statAppear 0.5s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .stat-item:nth-child(1) { animation-delay: 0.3s; }
+        .stat-item:nth-child(2) { animation-delay: 0.6s; }
+        .stat-item:nth-child(3) { animation-delay: 0.9s; }
+        .stat-item:nth-child(4) { animation-delay: 1.2s; }
+
+        @keyframes statAppear {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: #bb86fc;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            color: #ffcc00;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+        }
+
+        .next-stream {
+            font-size: 22px;
+            color: #bb86fc;
+            text-align: center;
+            animation: fadeInOut 3s infinite;
+            margin-top: 30px;
+            background: rgba(187, 134, 252, 0.1);
+            padding: 15px 30px;
+            border-radius: 10px;
+            border: 1px solid rgba(187, 134, 252, 0.3);
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .thank-you {
+            position: absolute;
+            bottom: 50px;
+            font-size: 18px;
+            color: #4fc3f7;
+            text-align: center;
+            width: 100%;
+        }
+
+        .truck-icon {
+            font-size: 80px;
+            position: absolute;
+            bottom: 150px;
+            animation: truckDrive 4s infinite;
+        }
+
+        @keyframes truckDrive {
+            0% { transform: translateX(-100px); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateX(2000px); opacity: 0; }
+        }
+
+        .stream-stats {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stream-stat {
+            background: rgba(255, 149, 0, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 150px;
+            animation: pulse 2s infinite;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            color: #ff9500;
+            font-weight: bold;
+        }
+
+        .stat-text {
+            font-size: 14px;
+            color: #ffcc80;
+        }
+    </style>
+</head>
+<body>
+    <div class="confetti" id="confetti"></div>
+    <div class="truck-icon">🚛</div>
+
+    <h1 class="end-title">🏁 FIN DE TRAJET 🏁</h1>
+    <div class="streamer-name">Routier87</div>
+    <div class="destination-complete">
+        Livraison accomplie avec succès !<br>
+        Merci d'avoir roulé avec nous.
+    </div>
+    
+    <div class="stats-container">
+        <div class="stat-item">
+            <div class="stat-label">Distance parcourue</div>
+            <div class="stat-value" id="distance">0 km</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-label">Temps de conduite</div>
+            <div class="stat-value" id="drive-time">0h 00m</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-label">Carburant utilisé</div>
+            <div class="stat-value" id="fuel-used">0 L</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-label">Revenu du trajet</div>
+            <div class="stat-value" id="income">€ 0</div>
+        </div>
+    </div>
+
+    <div class="stream-stats">
+        <div class="stream-stat">
+            <div class="stat-number" id="viewers">0</div>
+            <div class="stat-text">Viewers max</div>
+        </div>
+        <div class="stream-stat">
+            <div class="stat-number" id="followers">0</div>
+            <div class="stat-text">Nouveaux follows</div>
+        </div>
+        <div class="stream-stat">
+            <div class="stat-number" id="messages">0</div>
+            <div class="stat-text">Messages chat</div>
+        </div>
+    </div>
+
+    <div class="next-stream">
+        Prochain stream: Demain 20h00<br>
+        Trajet: Paris → Berlin
+    </div>
+
+    <div class="thank-you">
+        Merci à tous pour ce super convoy ! À bientôt sur la route ! ✨
+    </div>
+
+    <script>
+        // Créer des confettis
+        function createConfetti() {
+            const confettiContainer = document.getElementById('confetti');
+            const colors = ['#ff9500', '#4caf50', '#4fc3f7', '#bb86fc', '#ffcc00'];
+            
+            for (let i = 0; i < 150; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = `${Math.random() * 100}%`;
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                piece.style.animationDelay = `${Math.random() * 5}s`;
+                piece.style.opacity = `${Math.random() * 0.7 + 0.3}`;
+                piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confettiContainer.appendChild(piece);
+            }
+        }
+
+        // Animer les statistiques
+        function animateStats() {
+            const stats = {
+                distance: 1247,
+                driveTime: 872, // minutes
+                fuelUsed: 428,
+                income: 48560,
+                viewers: 42,
+                followers: 8,
+                messages: 156
+            };
+            
+            // Statistiques principales
+            const mainStats = [
+                { element: 'distance', target: stats.distance, suffix: ' km' },
+                { element: 'drive-time', target: stats.driveTime, format: 'time' },
+                { element: 'fuel-used', target: stats.fuelUsed, suffix: ' L' },
+                { element: 'income', target: stats.income, prefix: '€ ', format: 'number' }
+            ];
+            
+            // Statistiques du stream
+            const streamStats = [
+                { element: 'viewers', target: stats.viewers },
+                { element: 'followers', target: stats.followers },
+                { element: 'messages', target: stats.messages }
+            ];
+            
+            // Animer les stats principales
+            mainStats.forEach((stat, index) => {
+                const element = document.getElementById(stat.element);
+                let current = 0;
+                const increment = stat.target / 50;
+                const timeDelay = index * 300;
+                
+                setTimeout(() => {
+                    const interval = setInterval(() => {
+                        current += increment;
+                        if (current >= stat.target) {
+                            current = stat.target;
+                            clearInterval(interval);
+                        }
+                        
+                        if (stat.format === 'time') {
+                            const hours = Math.floor(current / 60);
+                            const minutes = Math.round(current % 60);
+                            element.textContent = `${hours}h ${minutes}m`;
+                        } else if (stat.format === 'number') {
+                            element.textContent = `${stat.prefix || ''}${Math.round(current).toLocaleString()}`;
+                        } else {
+                            element.textContent = `${Math.round(current).toLocaleString()}${stat.suffix || ''}`;
+                        }
+                    }, 30);
+                }, timeDelay);
+            });
+            
+            // Animer les stats du stream
+            streamStats.forEach((stat, index) => {
+                const element = document.getElementById(stat.element);
+                let current = 0;
+                const increment = stat.target / 25;
+                const timeDelay = 2000 + (index * 200);
+                
+                setTimeout(() => {
+                    const interval = setInterval(() => {
+                        current += increment;
+                        if (current >= stat.target) {
+                            current = stat.target;
+                            clearInterval(interval);
+                        }
+                        element.textContent = Math.round(current);
+                    }, 50);
+                }, timeDelay);
+            });
+        }
+
+        // Changer la destination du prochain stream périodiquement
+        const destinations = [
+            "Paris → Berlin",
+            "Lyon → Madrid",
+            "Bruxelles → Varsovie",
+            "Amsterdam → Prague",
+            "Marseille → Rome"
+        ];
+        
+        let destIndex = 0;
+        const nextStreamElement = document.querySelector('.next-stream');
+        
+        setInterval(() => {
+            destIndex = (destIndex + 1) % destinations.length;
+            nextStreamElement.innerHTML = `Prochain stream: Demain 20h00<br>Trajet: ${destinations[destIndex]}`;
+        }, 7000);
+
+        // Initialisation
+        window.onload = function() {
+            createConfetti();
+            setTimeout(animateStats, 1000);
+            
+            // Faire passer plusieurs camions
+            setInterval(() => {
+                const truck = document.createElement('div');
+                truck.className = 'truck-icon';
+                truck.textContent = '🚛';
+                truck.style.animation = 'truckDrive 4s linear';
+                truck.style.bottom = `${Math.random() * 100 + 100}px`;
+                document.body.appendChild(truck);
+                
+                // Supprimer après l'animation
+                setTimeout(() => {
+                    truck.remove();
+                }, 4000);
+            }, 3000);
+        };
+    </script>
+</body>
+</html>
