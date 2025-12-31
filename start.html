@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Routier87 - Départ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, rgba(0, 20, 40, 0.95) 0%, rgba(0, 40, 80, 0.9) 100%);
+            overflow: hidden;
+            color: #fff;
+            width: 1920px;
+            height: 1080px;
+            position: relative;
+        }
+
+        .road-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .road-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, #ff9500, transparent);
+            height: 3px;
+            animation: roadFlow 2s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes roadFlow {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .truck-silhouette {
+            position: absolute;
+            bottom: 100px;
+            right: 200px;
+            width: 300px;
+            height: 150px;
+            background: linear-gradient(90deg, transparent, rgba(255, 149, 0, 0.1));
+            clip-path: polygon(0% 100%, 20% 0%, 80% 0%, 100% 100%);
+            animation: truckIdle 3s ease-in-out infinite;
+        }
+
+        @keyframes truckIdle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .start-title {
+            font-size: 64px;
+            color: #ff9500;
+            text-align: center;
+            margin-top: 150px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 30px rgba(255, 149, 0, 0.7);
+            animation: titleGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 30px rgba(255, 149, 0, 0.7); }
+            50% { text-shadow: 0 0 50px rgba(255, 149, 0, 1); }
+        }
+
+        .streamer-name {
+            font-size: 36px;
+            color: #4fc3f7;
+            text-align: center;
+            margin-top: 10px;
+            text-shadow: 0 0 15px rgba(79, 195, 247, 0.5);
+        }
+
+        .destination {
+            font-size: 28px;
+            color: #ffcc80;
+            text-align: center;
+            margin-top: 50px;
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .start-widgets {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 80px;
+        }
+
+        .widget {
+            background: rgba(10, 20, 40, 0.85);
+            border: 2px solid rgba(255, 149, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 20px rgba(0, 100, 255, 0.2);
+            width: 300px;
+            height: 200px;
+            animation: widgetFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes widgetFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .widget-title {
+            color: #ff9500;
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255, 149, 0, 0.5);
+        }
+
+        .follower, .chat-message {
+            padding: 5px;
+            margin: 3px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+            font-size: 14px;
+        }
+
+        .mirror-frame {
+            position: absolute;
+            top: 100px;
+            left: 100px;
+            width: 250px;
+            height: 150px;
+            border: 2px solid rgba(255, 149, 0, 0.5);
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(255, 149, 0, 0.3);
+        }
+
+        .mirror-frame-right {
+            position: absolute;
+            top: 100px;
+            right: 100px;
+            width: 250px;
+            height: 150px;
+            border: 2px solid rgba(255, 149, 0, 0.5);
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(255, 149, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="road-lines" id="roadLines"></div>
+    <div class="truck-silhouette"></div>
+    <div class="mirror-frame"></div>
+    <div class="mirror-frame-right"></div>
+
+    <h1 class="start-title">Départ Imminent !</h1>
+    <div class="streamer-name">Routier87</div>
+    <div class="destination" id="destination">Chargement du fret...<br>Rotterdam → Budapest</div>
+    
+    <div class="start-widgets">
+        <div class="widget">
+            <div class="widget-title">Derniers Followers</div>
+            <div id="recent-followers">
+                <div class="follower">🎉 Trucker_Pro23</div>
+                <div class="follower">🎉 RoadQueen_88</div>
+                <div class="follower">🎉 EuroTruckFan</div>
+                <div class="follower">🎉 NightDriver</div>
+            </div>
+        </div>
+        
+        <div class="widget">
+            <div class="widget-title">Chat Récent</div>
+            <div id="recent-chat">
+                <div class="chat-message">👋 Salut tout le monde !</div>
+                <div class="chat-message">🚛 Belle remorque !</div>
+                <div class="chat-message">🎵 Bonne musique !</div>
+                <div class="chat-message">👍 Bon stream !</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Créer les lignes de route
+        for (let i = 0; i < 15; i++) {
+            const line = document.createElement('div');
+            line.className = 'road-line';
+            line.style.top = `${Math.random() * 100}%`;
+            line.style.width = `${20 + Math.random() * 30}%`;
+            line.style.animationDelay = `${Math.random() * 2}s`;
+            line.style.opacity = `${0.3 + Math.random() * 0.4}`;
+            document.getElementById('roadLines').appendChild(line);
+        }
+
+        // Changer la destination périodiquement
+        const destinations = [
+            "Rotterdam → Budapest",
+            "Paris → Varsovie",
+            "Berlin → Milan",
+            "Lyon → Madrid",
+            "Hambourg → Vienne"
+        ];
+        
+        let destIndex = 0;
+        setInterval(() => {
+            document.getElementById('destination').textContent = destinations[destIndex];
+            destIndex = (destIndex + 1) % destinations.length;
+        }, 8000);
+
+        // Simuler de nouveaux followers
+        setInterval(() => {
+            const followers = ['TruckMaster', 'RoadWarrior', 'EuroExpert', 'NightOwl', 'HighwayStar'];
+            const randomFollower = followers[Math.floor(Math.random() * followers.length)];
+            const followerList = document.getElementById('recent-followers');
+            
+            const newFollower = document.createElement('div');
+            newFollower.className = 'follower';
+            newFollower.textContent = `🎉 ${randomFollower}`;
+            newFollower.style.animation = 'slideIn 0.5s ease-out';
+            
+            followerList.insertBefore(newFollower, followerList.firstChild);
+            
+            if (followerList.children.length > 4) {
+                followerList.removeChild(followerList.lastChild);
+            }
+        }, 10000);
+    </script>
+</body>
+</html>
